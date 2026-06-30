@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // NOTE: This is a basic open ruleset for development.
+    // Before going to production, add Firebase Authentication
+    // and restrict access to authenticated shop staff only, e.g.:
+    //
+    // match /{document=**} {
+    //   allow read, write: if request.auth != null;
+    // }
+
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+    match /measurements/{measurementId} {
+      allow read, write: if true;
+    }
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+  }
+}

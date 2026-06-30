@@ -1,0 +1,12 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Development rules — lock down with Authentication before production.
+    match /customers/{allPaths=**} {
+      allow read, write: if true;
+    }
+    match /fabrics/{allPaths=**} {
+      allow read, write: if true;
+    }
+  }
+}
